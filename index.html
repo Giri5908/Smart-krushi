@@ -12,32 +12,19 @@
 </head>
 <body>
   <div class="site-shell">
-    <!-- Top Navigation Bar (Desktop & Tablet) -->
+    <!-- Top Header Bar -->
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-left">
           <button class="mobile-menu" id="menuButton" aria-label="Open navigation">☰</button>
-          <a class="brand" href="#overview" aria-label="రైతు మిత్ర RythuMitra home">
+          <a class="brand mobile-topbar-brand" href="#overview" aria-label="రైతు మిత్ర RythuMitra home">
             <span class="brand-mark">🌱</span>
             <span>
               <strong class="brand-telugu">రైతు మిత్ర</strong>
-              <small>RYTHUMITRA · YOUR FARMING FRIEND</small>
+              <small data-i18n="brandTagline">RYTHUMITRA · YOUR FARMING FRIEND</small>
             </span>
           </a>
         </div>
-
-        <nav class="top-nav" aria-label="Primary navigation">
-          <a class="nav-link active" href="#overview"><span data-i18n="overview">Overview</span></a>
-          <a class="nav-link" href="#weather"><span data-i18n="weather">Weather</span></a>
-          <a class="nav-link" href="#market-prices"><span data-i18n="marketPrices">Market prices</span></a>
-          <a class="nav-link" href="#drone-features"><span data-i18n="droneFeatures">AI Drone</span></a>
-          <a class="nav-link" href="#farm-machinery"><span data-i18n="farmMachinery">Farm machinery</span></a>
-          <a class="nav-link" href="#soil"><span data-i18n="soil">Soil health</span></a>
-          <a class="nav-link" href="#profit"><span data-i18n="profit">Profit calculator</span></a>
-          <a class="nav-link" href="#season-planner"><span data-i18n="aiPlannerNav">AI Season Planner</span></a>
-          <a class="nav-link" href="#pests"><span data-i18n="pests">Pest guide</span></a>
-          <a class="nav-link" href="#schemes"><span data-i18n="schemes">Govt. schemes</span></a>
-        </nav>
 
         <div class="top-actions">
           <div class="date-chip"><span>◷</span><span id="todayDate"></span></div>
@@ -45,27 +32,27 @@
             <span>文</span>
             <select id="languageSelect" aria-label="Select language">
               <option value="en">English</option>
-              <option value="te">తెలుగు</option>
-              <option value="hi">हिन्दी</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
             </select>
           </label>
           <button class="account-pill" id="accountTop" aria-label="Account">
             <span class="avatar" id="avatar">F</span>
             <span class="account-pill-text">
-              <strong id="accountName">Farmer account</strong>
-              <small id="accountStatus">Sign in to save your profile</small>
+              <strong id="accountName" data-i18n="farmerAccountTitle">Farmer account</strong>
+              <small id="accountStatus" data-i18n="accountSignInHint">Sign in to save your profile</small>
             </span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Slide-out Navigation Drawer (Mobile) -->
-    <aside class="sidebar" id="sidebar" aria-label="Mobile navigation">
+    <!-- Persistent Left Sidebar (Desktop) / Slide-out Drawer (Mobile) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
       <div class="sidebar-header">
         <a class="brand" href="#overview">
           <span class="brand-mark">🌱</span>
-          <span><strong class="brand-telugu">రైతు మిత్ర</strong><small>RYTHUMITRA · YOUR FARMING FRIEND</small></span>
+          <span><strong class="brand-telugu">రైతు మిత్ర</strong><small data-i18n="brandTagline">RYTHUMITRA · YOUR FARMING FRIEND</small></span>
         </a>
         <button class="sidebar-close" id="closeSidebar" aria-label="Close navigation">×</button>
       </div>
@@ -171,7 +158,7 @@
         </div>
         <form id="weatherForm" class="inline-form">
           <label class="sr-only" for="weatherCity">City or village</label>
-          <input id="weatherCity" placeholder="Enter village or city (e.g. Visakhapatnam)" value="Visakhapatnam" required>
+          <input id="weatherCity" placeholder="Enter village or city (e.g. Visakhapatnam)" data-i18n-placeholder="weatherPlaceholder" value="Visakhapatnam" required>
           <button class="primary-button" type="submit" data-i18n="getWeather">Get weather</button>
         </form>
         <div class="weather-display">
@@ -193,15 +180,15 @@
       <section class="panel market-panel" id="market-prices">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">AGMARKNET · రైతు మార్కెట్ సమాచారం</p>
+            <p class="eyebrow" data-i18n="marketEyebrow">AGMARKNET · రైతు మార్కెట్ సమాచారం</p>
             <h2 data-i18n="marketPrices">Current market prices</h2>
           </div>
           <span class="panel-emoji">₹</span>
         </div>
-        <p class="muted small">Compare reported mandi wholesale prices by state and crop. Prices are daily reports in rupees per quintal, so check the report date before making a sale decision.</p>
+        <p class="muted small" data-i18n="marketIntro">Compare reported mandi wholesale prices by state and crop. Prices are daily reports in rupees per quintal, so check the report date before making a sale decision.</p>
         <form id="marketPriceForm" class="market-filters">
           <label>
-            <span>State / రాష్ట్రం</span>
+            <span data-i18n="marketStateLabel">State / రాష్ట్రం</span>
             <select id="marketState">
               <option>Andhra Pradesh</option><option>Telangana</option><option>Karnataka</option><option>Tamil Nadu</option>
               <option>Maharashtra</option><option>Kerala</option><option>Gujarat</option><option>Rajasthan</option>
@@ -212,7 +199,7 @@
             </select>
           </label>
           <label>
-            <span>Commodity / పంట</span>
+            <span data-i18n="marketCommodityLabel">Commodity / పంట</span>
             <select id="marketCommodity">
               <option value="Paddy(Dhan)(Common)">Paddy (Common)</option><option>Rice</option><option>Maize</option>
               <option>Wheat</option><option>Cotton</option><option>Groundnut</option><option>Onion</option>
@@ -220,16 +207,16 @@
               <option>Turmeric</option><option>Green Gram</option><option>Black Gram</option>
             </select>
           </label>
-          <button class="primary-button" type="submit" id="marketSearchButton">Get prices / ధరలు చూడండి</button>
+          <button class="primary-button" type="submit" id="marketSearchButton" data-i18n="marketSearchBtn">Get prices / ధరలు చూడండి</button>
         </form>
         <div class="market-status" id="marketPriceStatus" aria-live="polite">Loading latest available market reports…</div>
         <div class="market-table-wrap">
           <table class="market-table">
-            <thead><tr><th>Market / మార్కెట్</th><th>District / జిల్లా</th><th>Variety / రకం</th><th>Min / కనిష్ఠం</th><th>Modal / మధ్యస్థం</th><th>Max / గరిష్ఠం</th><th>Date / తేదీ</th></tr></thead>
-            <tbody id="marketPriceRows"><tr><td colspan="7">Choose a state and commodity to load prices.</td></tr></tbody>
+            <thead><tr><th data-i18n="thMarket">Market / మార్కెట్</th><th data-i18n="thDistrict">District / జిల్లా</th><th data-i18n="thVariety">Variety / రకం</th><th data-i18n="thMin">Min / కనిష్ఠం</th><th data-i18n="thModal">Modal / మధ్యస్థం</th><th data-i18n="thMax">Max / గరిష్ఠం</th><th data-i18n="thDate">Date / తేదీ</th></tr></thead>
+            <tbody id="marketPriceRows"><tr><td colspan="7" data-i18n="marketEmptyHint">Choose a state and commodity to load prices.</td></tr></tbody>
           </table>
         </div>
-        <p class="footnote">Source: <a href="https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi" target="_blank" rel="noopener">Government of India Open Data (AGMARKNET)</a>, accessed through a public API mirror. Prices are mandi-reported daily wholesale rates, not guaranteed farm-gate offers.</p>
+        <p class="footnote" data-i18n="marketSourceNote">Source: <a href="https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi" target="_blank" rel="noopener">Government of India Open Data (AGMARKNET)</a>, accessed through a public API mirror. Prices are mandi-reported daily wholesale rates, not guaranteed farm-gate offers.</p>
       </section>
       </div>
 
@@ -433,22 +420,22 @@
             <label>
               <span data-i18n="selectCrop">Crop</span>
               <select id="soilCrop">
-                <option value="rice">Rice (Paddy)</option>
-                <option value="wheat">Wheat</option>
-                <option value="maize">Maize</option>
-                <option value="cotton">Cotton</option>
-                <option value="groundnut">Groundnut</option>
-                <option value="vegetables">Vegetables / Chilli</option>
-                <option value="pulses">Pulses</option>
+                <option value="rice" data-i18n="cropRice">Rice (Paddy)</option>
+                <option value="wheat" data-i18n="cropWheat">Wheat</option>
+                <option value="maize" data-i18n="cropMaize">Maize</option>
+                <option value="cotton" data-i18n="cropCotton">Cotton</option>
+                <option value="groundnut" data-i18n="cropGroundnut">Groundnut</option>
+                <option value="vegetables" data-i18n="cropVeg">Vegetables / Chilli</option>
+                <option value="pulses" data-i18n="cropPulses">Pulses</option>
               </select>
             </label>
             <label><span data-i18n="landArea">Land area (acres)</span><input type="number" id="soilArea" min="0.1" step="0.1" value="1" required></label>
-            <label><span>pH (0–14)</span><input type="number" id="soilPh" min="0" max="14" step="0.1" value="6.8" required></label>
+            <label><span data-i18n="soilPhLabel">pH (0–14)</span><input type="number" id="soilPh" min="0" max="14" step="0.1" value="6.8" required></label>
             <label><span data-i18n="soilEcLabel">EC (dS/m)</span><input type="number" id="soilEc" min="0" step="0.01" value="0.45" required></label>
             <label><span data-i18n="soilOcLabel">Organic Carbon (%)</span><input type="number" id="soilOc" min="0" max="10" step="0.01" value="0.55" required></label>
-            <label><span>Nitrogen (kg/ha)</span><input type="number" id="soilN" min="0" step="1" value="280" required></label>
-            <label><span>Phosphorus (kg/ha)</span><input type="number" id="soilP" min="0" step="1" value="22" required></label>
-            <label><span>Potassium (kg/ha)</span><input type="number" id="soilK" min="0" step="1" value="180" required></label>
+            <label><span data-i18n="soilNLabel">Nitrogen (kg/ha)</span><input type="number" id="soilN" min="0" step="1" value="280" required></label>
+            <label><span data-i18n="soilPLabel">Phosphorus (kg/ha)</span><input type="number" id="soilP" min="0" step="1" value="22" required></label>
+            <label><span data-i18n="soilKLabel">Potassium (kg/ha)</span><input type="number" id="soilK" min="0" step="1" value="180" required></label>
             <details class="soil-micro-details span-two">
               <summary data-i18n="soilMicroToggle">Optional: Secondary & Micro-nutrients (S, Zn, Fe, Cu, Mn, B)</summary>
               <div class="form-grid compact-grid soil-micro-grid">
@@ -515,9 +502,9 @@
             <label>
               <span data-i18n="season">Season</span>
               <select id="aiSeason">
-                <option value="kharif">Kharif (Monsoon)</option>
-                <option value="rabi">Rabi (Winter)</option>
-                <option value="zaid">Zaid (Mar–Jun)</option>
+                <option value="kharif" data-i18n="seasonKharif">Kharif (Monsoon)</option>
+                <option value="rabi" data-i18n="seasonRabi">Rabi (Winter)</option>
+                <option value="zaid" data-i18n="seasonZaid">Zaid (Mar–Jun)</option>
               </select>
             </label>
             <label>
@@ -568,30 +555,74 @@
           <p class="footnote" data-i18n="aiPlannerDisclaimer">AI guidance provides general seasonal schedules. Adjust sowing, fertilizer and irrigation with your local KVK or agriculture officer.</p>
         </div>
 
-        <div class="panel" id="pests">
+        <div class="panel ai-analyzer-panel" id="pests">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow" data-i18n="plantProtection">PLANT PROTECTION</p>
-              <h2 data-i18n="pestGuide">Pest & symptom guide</h2>
+              <p class="eyebrow" data-i18n="plantProtection">AI PLANT PROTECTION · DIAGNOSTICS</p>
+              <h2 data-i18n="pestGuide">AI Pest &amp; Disease Analyzer</h2>
             </div>
-            <span class="panel-emoji">🐛</span>
+            <span class="panel-emoji">🔬</span>
           </div>
-          <p class="muted small">Take a clear photo of the affected leaf, or choose an image from your gallery. Analysis starts automatically.</p>
+          <p class="muted small" data-i18n="pestIntro">Upload a leaf photo for visual scan or select your crop and observed symptom for instant AI-guided pest &amp; disease diagnosis.</p>
+
+          <form id="pestAnalyzerForm" class="analyzer-controls">
+            <label>
+              <span data-i18n="selectCrop">Crop</span>
+              <select id="analyzerCrop">
+                <option value="rice">Rice (Paddy) / వరి</option>
+                <option value="cotton">Cotton / పత్తి</option>
+                <option value="chilli">Chilli &amp; Vegetables / మిరప</option>
+                <option value="groundnut">Groundnut / వేరుశనగ</option>
+                <option value="maize">Maize / మొక్కజొన్న</option>
+                <option value="wheat">Wheat / గోధుమ</option>
+                <option value="pulses">Pulses / పప్పుధాన్యాలు</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="observedSymptom">Observed symptom</span>
+              <select id="analyzerSymptom">
+                <option value="auto" data-i18n="symOptAuto">Auto-detect from photo / General check</option>
+                <option value="spots" data-i18n="symOptSpots">Brown / black spots or lesions on leaves</option>
+                <option value="yellowing" data-i18n="symOptYellowing">Yellowing between veins or pale leaves</option>
+                <option value="curl" data-i18n="symOptCurl">Curled, puckered leaves or tiny insects</option>
+                <option value="holes" data-i18n="symOptHoles">Chewed holes, ragged edges, or caterpillars</option>
+                <option value="powdery" data-i18n="symOptPowdery">White powdery coating or fuzzy mold</option>
+                <option value="wilt" data-i18n="symOptWilt">Sudden wilting, stem rot, or base browning</option>
+              </select>
+            </label>
+            <button class="primary-button analyzer-submit-btn" id="analyzeSymptomsBtn" type="submit" data-i18n="analyzeSymptomsBtn">Analyze Crop &amp; Symptoms</button>
+          </form>
+
+          <div class="symptom-chips" role="group" aria-label="Quick symptom presets">
+            <button type="button" class="symptom-chip" data-symptom="spots" data-i18n="chipSpots">🍂 Leaf spots</button>
+            <button type="button" class="symptom-chip" data-symptom="yellowing" data-i18n="chipYellowing">💛 Yellowing</button>
+            <button type="button" class="symptom-chip" data-symptom="curl" data-i18n="chipCurl">🌀 Leaf curl / aphids</button>
+            <button type="button" class="symptom-chip" data-symptom="holes" data-i18n="chipHoles">🐛 Caterpillars / holes</button>
+            <button type="button" class="symptom-chip" data-symptom="powdery" data-i18n="chipPowdery">❄️ Powdery mildew</button>
+            <button type="button" class="symptom-chip" data-symptom="wilt" data-i18n="chipWilt">🥀 Wilting / rot</button>
+          </div>
+
           <div class="plant-image-actions">
-            <label class="plant-image-button" for="plantCameraInput">Take photo</label>
-            <label class="plant-image-button secondary" for="plantGalleryInput">Upload from gallery</label>
+            <label class="plant-image-button" for="plantCameraInput" data-i18n="takePhotoLabel">📷 Take leaf photo</label>
+            <label class="plant-image-button secondary" for="plantGalleryInput" data-i18n="uploadGalleryLabel">🖼 Upload from gallery</label>
             <input id="plantCameraInput" class="visually-hidden" type="file" accept="image/*" capture="environment" aria-label="Take a photo of the affected plant">
             <input id="plantGalleryInput" class="visually-hidden" type="file" accept="image/*" aria-label="Upload a plant photo from your gallery">
           </div>
+
           <div class="plant-image-preview" id="plantImagePreview" hidden>
             <img id="plantImage" alt="Selected affected plant leaf">
-            <button class="text-button" id="removePlantImage" type="button">Remove photo</button>
+            <div class="plant-preview-meta">
+              <strong id="plantPhotoName" data-i18n="selectedLeafPhoto">Selected leaf photo</strong>
+              <small id="plantPhotoHint" data-i18n="visualScanHint">Visual foliage scan completed. You can refine crop or symptom above.</small>
+              <button class="text-button" id="removePlantImage" type="button" data-i18n="removePhotoLabel">Remove photo</button>
+            </div>
           </div>
+
           <div class="result-box pest-result" id="pestResult" aria-live="polite">
-            <span class="result-icon">⌁</span>
-            <span>Choose a photo to see the analysis here.</span>
+            <span class="result-icon">🔬</span>
+            <span data-i18n="pestHint">Upload a leaf photo or choose a symptom above to run the AI Pest &amp; Disease Analyzer.</span>
           </div>
-          <p class="footnote">Photo-based results are estimates, not confirmed diagnoses. Verify with a local KVK or agriculture officer before applying treatments.</p>
+          <p class="footnote" data-i18n="pestDisclaimer">AI analyzer results are indicative guidance, not confirmed lab diagnoses. Verify with a local KVK or agriculture officer before applying treatments.</p>
         </div>
       </section>
 
@@ -608,57 +639,57 @@
           <article class="scheme-card">
             <span class="scheme-symbol">₹</span>
             <div>
-              <strong>PM-KISAN</strong>
+              <strong data-i18n="schemeTitleKisan">PM-KISAN</strong>
               <p data-i18n="schemeKisan">Official information and beneficiary services for eligible farmer families.</p>
-              <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">Official website ↗</a>
+              <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener" data-i18n="officialWebsite">Official website ↗</a>
             </div>
           </article>
           <article class="scheme-card">
             <span class="scheme-symbol">☂</span>
             <div>
-              <strong>PM Fasal Bima Yojana</strong>
+              <strong data-i18n="schemeTitleFasal">PM Fasal Bima Yojana</strong>
               <p data-i18n="schemeInsurance">Crop insurance information, notifications and farmer services.</p>
-              <a href="https://pmfby.gov.in/" target="_blank" rel="noopener">Official website ↗</a>
+              <a href="https://pmfby.gov.in/" target="_blank" rel="noopener" data-i18n="officialWebsite">Official website ↗</a>
             </div>
           </article>
           <article class="scheme-card">
             <span class="scheme-symbol">◉</span>
             <div>
-              <strong>Soil Health Card</strong>
+              <strong data-i18n="schemeTitleShc">Soil Health Card</strong>
               <p data-i18n="schemeSoil">Learn about soil testing and soil health card services.</p>
-              <a href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener">Official website ↗</a>
+              <a href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener" data-i18n="officialWebsite">Official website ↗</a>
             </div>
           </article>
           <article class="scheme-card">
             <span class="scheme-symbol">☀</span>
             <div>
-              <strong>PM-KUSUM</strong>
-              <p>Information on solar pumps and solarisation support for agricultural power needs.</p>
-              <a href="https://pmkusum.mnre.gov.in/" target="_blank" rel="noopener">Official website ↗</a>
+              <strong data-i18n="schemeTitleKusum">PM-KUSUM</strong>
+              <p data-i18n="schemeKusum">Information on solar pumps and solarisation support for agricultural power needs.</p>
+              <a href="https://pmkusum.mnre.gov.in/" target="_blank" rel="noopener" data-i18n="officialWebsite">Official website ↗</a>
             </div>
           </article>
           <article class="scheme-card">
             <span class="scheme-symbol">⇄</span>
             <div>
-              <strong>e-NAM</strong>
-              <p>Explore the electronic national market platform for agricultural commodities and participating mandis.</p>
-              <a href="https://enam.gov.in/" target="_blank" rel="noopener">Official website ↗</a>
+              <strong data-i18n="schemeTitleEnam">e-NAM</strong>
+              <p data-i18n="schemeEnam">Explore the electronic national market platform for agricultural commodities and participating mandis.</p>
+              <a href="https://enam.gov.in/" target="_blank" rel="noopener" data-i18n="officialWebsite">Official website ↗</a>
             </div>
           </article>
           <article class="scheme-card">
             <span class="scheme-symbol">▤</span>
             <div>
-              <strong>Agriculture Infrastructure Fund</strong>
-              <p>Financing information for eligible post-harvest infrastructure and community farming asset projects.</p>
-              <a href="https://agriinfra.dac.gov.in/" target="_blank" rel="noopener">Official website ↗</a>
+              <strong data-i18n="schemeTitleInfra">Agriculture Infrastructure Fund</strong>
+              <p data-i18n="schemeInfra">Financing information for eligible post-harvest infrastructure and community farming asset projects.</p>
+              <a href="https://agriinfra.dac.gov.in/" target="_blank" rel="noopener" data-i18n="officialWebsite">Official website ↗</a>
             </div>
           </article>
           <article class="scheme-card">
             <span class="scheme-symbol">♧</span>
             <div>
-              <strong>National Mission on Natural Farming</strong>
-              <p>Learn about government support and training resources for natural farming practices.</p>
-              <a href="https://naturalfarming.dac.gov.in/" target="_blank" rel="noopener">Official website ↗</a>
+              <strong data-i18n="schemeTitleNatural">National Mission on Natural Farming</strong>
+              <p data-i18n="schemeNatural">Learn about government support and training resources for natural farming practices.</p>
+              <a href="https://naturalfarming.dac.gov.in/" target="_blank" rel="noopener" data-i18n="officialWebsite">Official website ↗</a>
             </div>
           </article>
         </div>
@@ -668,7 +699,7 @@
       <footer class="footer">
         <a class="brand footer-brand" href="#overview">
           <span class="brand-mark">🌱</span>
-          <span><strong class="brand-telugu">రైతు మిత్ర</strong><small>RYTHUMITRA · YOUR FARMING FRIEND</small></span>
+          <span><strong class="brand-telugu">రైతు మిత్ర</strong><small data-i18n="brandTagline">RYTHUMITRA · YOUR FARMING FRIEND</small></span>
         </a>
         <span data-i18n="footerText">Built to make farm information easier to explore.</span>
         <a class="back-top-btn" href="#overview" data-i18n="backTop">Back to top ↑</a>
@@ -691,15 +722,15 @@
       <form id="authForm" class="stack-form">
         <label id="nameField" hidden>
           <span data-i18n="fullName">Full name</span>
-          <input id="authName" autocomplete="name" placeholder="Your name">
+          <input id="authName" autocomplete="name" placeholder="Your name" data-i18n-placeholder="phName">
         </label>
         <label>
           <span data-i18n="mobileNumber">Mobile number</span>
-          <input id="authMobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+          <input id="authMobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" data-i18n-placeholder="phMobile" required>
         </label>
         <label>
           <span data-i18n="password">Password</span>
-          <input id="authPassword" type="password" minlength="4" autocomplete="current-password" placeholder="At least 4 characters" required>
+          <input id="authPassword" type="password" minlength="4" autocomplete="current-password" placeholder="At least 4 characters" data-i18n-placeholder="phPassword" required>
         </label>
         <button class="primary-button full" type="submit" id="authSubmit" data-i18n="login">Login</button>
         <button class="text-button" type="button" id="logoutButton" hidden data-i18n="logout">Log out</button>
